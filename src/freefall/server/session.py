@@ -885,6 +885,9 @@ class Session:
                 decision = None  # no key yet: the gate's offline checker answers
         sink = WireSink(self, scripted=planning and scripted(provider or cfg.provider))
         sink.held.keys = list(self.state.get("held", []))
+        from ..seatbelt_hook import maybe_wrap
+
+        sink = maybe_wrap(sink)
         guide = self.mode == "guide"
         b = SessionBrain(
             provider=model or get_provider(provider or cfg.provider, cfg),

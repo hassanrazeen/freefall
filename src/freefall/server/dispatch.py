@@ -400,7 +400,9 @@ class SessionBrain(Brain):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        if isinstance(self.executor, WireSink):
+        from ..seatbelt_hook import unwrap
+
+        if isinstance(unwrap(self.executor), WireSink):
             self.executor.stopping = self._stopping
             self.executor.releasing = lambda: self._releasing
 
