@@ -512,3 +512,5 @@ make test                     # Python tests, then Swift tests (CI runs the same
 MIT. See [LICENSE](LICENSE).
 
 The optional pointer lane talks to [Dexter-1 0.8B](https://huggingface.co/SteelmanLabs/Dexter-1-0.8B) by Steelman Labs, whose model and [server code](https://github.com/Steelman-Labs/dexter) are licensed under Apache 2.0. Neither is bundled; you run the server yourself.
+
+> Fork note: this fork is where the Seatbelt safety layer (checks that each action really worked) is being tested.
